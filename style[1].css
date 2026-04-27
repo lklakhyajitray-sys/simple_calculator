@@ -1,0 +1,300 @@
+/* ===========================
+   VARIABLES
+   =========================== */
+:root {
+  --bg-page:      #0f0f13;
+  --bg-calc:      #1a1a24;
+  --bg-display:   #111118;
+  --bg-num:       #25253a;
+  --bg-num-hover: #2f2f4a;
+  --bg-op:        #2e2040;
+  --bg-op-hover:  #3d2b58;
+  --bg-clear:     #1e3040;
+  --bg-clear-hover: #264559;
+  --bg-equals:    #7c4dff;
+  --bg-equals-hover: #9b6dff;
+
+  --accent:       #7c4dff;
+  --accent-light: #b39dff;
+  --text-main:    #f0eeff;
+  --text-muted:   #9990cc;
+  --text-op:      #c9b8ff;
+  --text-display: #ffffff;
+
+  --radius-calc:  28px;
+  --radius-btn:   18px;
+  --radius-display: 18px;
+
+  --shadow-calc: 0 32px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(124,77,255,0.12);
+  --shadow-btn:  0 4px 14px rgba(0,0,0,0.3);
+  --shadow-btn-hover: 0 8px 24px rgba(0,0,0,0.4);
+  --shadow-equals: 0 6px 24px rgba(124,77,255,0.45);
+  --shadow-equals-hover: 0 10px 36px rgba(124,77,255,0.65);
+}
+
+/* ===========================
+   RESET & BASE
+   =========================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-page);
+  font-family: 'Syne', sans-serif;
+
+  /* Subtle dot-grid background */
+  background-image: radial-gradient(circle, rgba(124,77,255,0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ===========================
+   WRAPPER & CALCULATOR SHELL
+   =========================== */
+.wrapper {
+  padding: 20px;
+}
+
+.calculator {
+  width: 340px;
+  background: var(--bg-calc);
+  border-radius: var(--radius-calc);
+  padding: 24px;
+  box-shadow: var(--shadow-calc);
+  border: 1px solid rgba(124,77,255,0.1);
+  /* Subtle entry animation */
+  animation: floatIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+
+/* ===========================
+   DISPLAY
+   =========================== */
+.display {
+  background: var(--bg-display);
+  border-radius: var(--radius-display);
+  padding: 20px 22px 16px;
+  margin-bottom: 20px;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  border: 1px solid rgba(124,77,255,0.08);
+  overflow: hidden;
+}
+
+.display-expression {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  min-height: 1.2em;
+  text-align: right;
+  word-break: break-all;
+  transition: opacity 0.2s;
+}
+
+.display-result {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 2.6rem;
+  font-weight: 500;
+  color: var(--text-display);
+  letter-spacing: -1px;
+  text-align: right;
+  word-break: break-all;
+  line-height: 1.1;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+/* Pop animation on result update */
+.display-result.pop {
+  animation: pop 0.18s ease;
+}
+
+@keyframes pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+/* ===========================
+   BUTTON GRID
+   =========================== */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px;
+}
+
+/* ===========================
+   BUTTON BASE
+   =========================== */
+.btn {
+  height: 70px;
+  border: none;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  font-family: 'Syne', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-btn);
+  transition:
+    background   0.2s ease,
+    transform    0.15s ease,
+    box-shadow   0.2s ease,
+    color        0.2s ease;
+
+  /* Ripple base */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Ripple pseudo element */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.07);
+  border-radius: inherit;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+}
+
+.btn:active::after {
+  opacity: 1;
+  transform: scale(1);
+  transition: 0s;
+}
+
+/* ===========================
+   BUTTON TYPES
+   =========================== */
+
+/* Number buttons */
+.btn-num {
+  background: var(--bg-num);
+  color: var(--text-main);
+}
+
+.btn-num:hover {
+  background: var(--bg-num-hover);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: var(--shadow-btn-hover);
+  color: #fff;
+}
+
+.btn-num:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: var(--shadow-btn);
+}
+
+/* Operator buttons */
+.btn-op {
+  background: var(--bg-op);
+  color: var(--text-op);
+}
+
+.btn-op:hover {
+  background: var(--bg-op-hover);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 24px rgba(124,77,255,0.3);
+  color: var(--accent-light);
+}
+
+.btn-op:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Clear button */
+.btn-clear {
+  background: var(--bg-clear);
+  color: #7ecfff;
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+.btn-clear:hover {
+  background: var(--bg-clear-hover);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(40,120,180,0.3);
+  color: #a8e4ff;
+}
+
+.btn-clear:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Equals button */
+.btn-equals {
+  background: var(--bg-equals);
+  color: #fff;
+  font-size: 1.4rem;
+  box-shadow: var(--shadow-equals);
+}
+
+.btn-equals:hover {
+  background: var(--bg-equals-hover);
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: var(--shadow-equals-hover);
+}
+
+.btn-equals:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: var(--shadow-equals);
+}
+
+/* ===========================
+   SPAN UTILITIES
+   =========================== */
+.span-two {
+  grid-column: span 2;
+  border-radius: 22px;   /* slightly more rounded on wide buttons */
+}
+
+/* ===========================
+   OPERATOR ACTIVE STATE
+   (highlights which op is selected)
+   =========================== */
+.btn-op.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(124,77,255,0.4);
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 400px) {
+  .calculator {
+    width: 300px;
+    padding: 18px;
+  }
+
+  .btn {
+    height: 62px;
+    font-size: 1.05rem;
+  }
+
+  .display-result {
+    font-size: 2rem;
+  }
+
+  .buttons {
+    gap: 9px;
+  }
+}
